@@ -76,7 +76,7 @@ class TransitionLedger:
         return [r for r in self.rows if r.hypothesis==hypothesis and r.predicted!=r.observed]
     def promotable(self, hypothesis: str, min_support: int=2) -> bool:
         rows=[r for r in self.rows if r.hypothesis==hypothesis]
-        return len(rows)>=min_support and not self.counterexamples(hypothesis)
+        return sum(r.outcome == "POSITIVE" for r in rows)>=min_support and not any(r.outcome == "NEGATIVE" for r in rows) and not self.counterexamples(hypothesis)
     def successful_skeleton(self) -> list[Any]:
         """Compress consecutive duplicate actions from positive/informational evidence."""
         actions=[]
