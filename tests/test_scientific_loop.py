@@ -23,7 +23,16 @@ def test_ledger_requires_no_counterexample():
     l=TransitionLedger()
     l.add(Evidence(0,"R",1,1,"INFORMATIONAL","move"))
     l.add(Evidence(1,"R",2,2,"POSITIVE","move"))
+    assert not l.promotable("move")
+    l.add(Evidence(2,"R",3,3,"POSITIVE","move"))
     assert l.promotable("move")
     l.add(Evidence(2,"R",3,9,"NEGATIVE","move"))
     assert not l.promotable("move")
     assert len(l.counterexamples("move"))==1
+
+
+def test_information_only_never_promotes():
+    l=TransitionLedger()
+    for i in range(3):
+        l.add(Evidence(i,"R",i+1,i+1,"INFORMATIONAL","move"))
+    assert not l.promotable("move")
